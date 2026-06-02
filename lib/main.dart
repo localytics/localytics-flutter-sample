@@ -45,6 +45,7 @@ class _HomePageState extends State<_HomePage> {
   String _appKey = '…';
   String _installId = '…';
   List<InboxCampaign> _inbox = const <InboxCampaign>[];
+  bool _refreshingInbox = false;
   bool _darkModeEnabled = false;
   bool _locationMonitoringEnabled = false;
   bool _persistLocationMonitoring = false;
@@ -99,6 +100,8 @@ class _HomePageState extends State<_HomePage> {
   }
 
   Future<void> _refreshInbox() async {
+    if (_refreshingInbox) return; // guard against double-taps
+    setState(() => _refreshingInbox = true);
     try {
       // refreshInboxCampaigns() pulls fresh campaigns from the server and
       // returns them. getInboxCampaigns() only reads the local cache, which
@@ -113,6 +116,8 @@ class _HomePageState extends State<_HomePage> {
     } on Object catch (error) {
       if (!mounted) return;
       setState(() => _lastResult = 'Inbox FAILED: $error');
+    } finally {
+      if (mounted) setState(() => _refreshingInbox = false);
     }
   }
 
@@ -309,9 +314,16 @@ class _HomePageState extends State<_HomePage> {
             title: 'Inbox',
             children: <Widget>[
               FilledButton(
-                onPressed: _refreshInbox,
-                child: const Text('Refresh inbox'),
+                onPressed: _refreshingInbox ? null : _refreshInbox,
+                child: Text(
+                  _refreshingInbox ? 'Refreshing…' : 'Refresh inbox',
+                ),
               ),
+              if (_refreshingInbox)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: LinearProgressIndicator(minHeight: 4),
+                ),
               for (final InboxCampaign campaign in _inbox)
                 ListTile(
                   title: Text(campaign.title ?? campaign.name),

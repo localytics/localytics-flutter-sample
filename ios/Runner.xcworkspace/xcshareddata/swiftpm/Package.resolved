@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "localytics-swiftpm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/localytics/Localytics-swiftpm.git",
+      "state" : {
+        "revision" : "7d6e80d9772b71d8c79866521e9c96fd4b01ee96",
+        "version" : "7.1.1"
+      }
+    }
+  ],
+  "version" : 2
+}

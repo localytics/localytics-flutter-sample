@@ -1,0 +1,13 @@
+// This file is a template. Do not edit it directly.
+//
+// To set your iOS Localytics app key, run from the project root:
+//
+//   dart run tool/sync_env.dart
+//
+// That reads `.env` and writes `ios/Flutter/LocalyticsEnv.xcconfig`
+// (which is gitignored).
+//
+// Alternatively, copy this file to `LocalyticsEnv.xcconfig` and edit
+// LOCALYTICS_APP_KEY below.
+
+LOCALYTICS_APP_KEY=YOUR_IOS_APP_KEY

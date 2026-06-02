@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        ll_app_key is supplied at build time from `.env` at the project
+        root (LOCALYTICS_ANDROID_APP_KEY) via `resValue` in
+        android/app/build.gradle.kts. See .env.example for the template.
+    -->
+
+    <!-- Toggle the Localytics referral receiver which is used to attribute sessions to
+    their installation source -->
+    <bool name="ll_referral_receiver_enabled">true</bool>
+
+    <!-- Toggle the Localytics push tracking activity which is used to track the push opened event
+    as well as ensure deeplinking behavior -->
+    <bool name="ll_push_tracking_activity_enabled">true</bool>
+
+    <!-- Toggle the Localytics GCM services which handle incoming request from GCM. If this value is
+    set to true, then the app must specify the com.google.android.gms:play-services-gcm dependency -->
+    <bool name="ll_gcm_service_enabled">false</bool>
+
+    <!-- Specify the GCM Sender ID which will be used to register for push tokens -->
+    <string name="ll_gcm_sender_id" translatable="false"/>
+
+    <!-- Toggle the Localytics FirebaseInstanceIdService and FirebaseMessagingService, which handle
+    incoming requests from FCM. If this value is set to true, then the app must specify the
+    com.google.firebase:firebase-messaging dependency-->
+    <bool name="ll_fcm_push_services_enabled">true</bool>
+
+    <!-- Toggle the Localytics LocationUpdateReceiver and BootReceiver for Places integrations
+    If this value is set to true then the app must specify the
+    com.google.android.gms:play-services-location dependency-->
+    <bool name="ll_places_enabled">false</bool>
+
+    <bool name="ll_places_background_service_enabled">false</bool>
+
+    <!-- Configure the Localytics session timeout. The native SDK ships with
+         a 15-second default which is what production apps should use. -->
+    <integer name="ll_session_timeout_seconds">15</integer>
+
+    <!--Configure the default channel used for push notifications-->
+    <string name="ll_default_push_channel_id" translatable="false">test_channel</string>
+    <!--Configure the default channel name used for push notifications-->
+    <string name="ll_default_push_channel_name" translatable="false">Marketing</string>
+    <!--Configure the default channel description used for push notifications-->
+    <string name="ll_default_push_channel_description" translatable="false">Marketing and engagement notifications.</string>
+
+    <!--Configure the default channel used for places notifications-->
+    <string name="ll_default_places_channel_id" translatable="false">test_channel</string>
+    <!--Configure the default channel name used for places notifications-->
+    <string name="ll_default_places_channel_name" translatable="false">Marketing</string>
+    <!--Configure the default channel description used for places notifications-->
+    <string name="ll_default_places_channel_description" translatable="false">Location-triggered marketing and engagement notifications.</string>
+
+    <!-- 5.1 SDK Update -->
+    <!-- Configure the minimum amount of time (in seconds) a user must be continuously
+    inside a geofence to trigger a valid exit. -->
+    <integer name="ll_min_region_dwell_time" translatable="false">30</integer>
+    <!-- interval (in minutes) at which the Android OS should deliver location updates -->
+    <integer name="ll_location_update_interval_minutes" translatable="false">1</integer>
+    <!-- fastest rate (in minutes) at which the Android OS should deliver location updates -->
+    <integer name="ll_location_fastest_update_interval_minutes" translatable="false">1</integer>
+    <!-- maximum interval (in minutes) at which the Android OS should deliver location updates -->
+    <integer name="ll_location_max_wait_time_minutes" translatable="false">2</integer>
+    <!-- location update priority at which the Android OS should deliver location updates.
+    The Localytics SDK expects a value equal to one of the integer values defined in LocationRequest.
+    Those values are 100 (High Accuracy), 102 (Balanced Power and Accuracy) 104 (Low Power) or 105 (No Power).
+    The Localytics SDK defaults to 102 (Balanced Power and Accuracy) and anything with lower accuracy
+    could have dramatic negative impacts on the reliability of Places.
+    -->
+    <integer name="ll_location_priority" translatable="false">102</integer>
+
+    <bool name="ll_collect_adid">true</bool>
+
+</resources>

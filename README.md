@@ -3,15 +3,13 @@
 A runnable sample app demonstrating the [`localytics_flutter_sdk`](https://pub.dev/packages/localytics_flutter_sdk)
 plugin end-to-end on iOS and Android.
 
-It mirrors the public Dart API surface (events, profile attributes, in-app
-appearance, location, inbox, lifecycle) with a tap-driven UI so you can verify
-your dashboard wiring in minutes — without writing any code first.
+It replicates the public Dart API surface (events, profile attributes, in-app appearance, location,
+ inbox, lifecycle) through a tap-driven UI, allowing you to verify dashboard integration in minutes without writing any code.
 
 The home screen surfaces a **Diagnostics** card at the top (native SDK version,
-resolved app key, install ID) and groups every demo button under labelled
-sections — `Privacy`, `Customer`, `Events`, `Profile`, `Appearance`, `Location`,
-`Inbox`, `Lifecycle` — with the result of your last call always visible at the
+resolved app key, install ID) aand organizes demo buttons into labeled sections: `Privacy`, `Customer`, `Events`, `Profile`, `Appearance`, `Location`, `Inbox`, `Lifecycle` — with the result of your last call always visible at the
 bottom.
+
 
 ---
 
